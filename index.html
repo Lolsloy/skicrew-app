@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkiCrew App herunterladen</title>
+<meta name="description" content="SkiCrew für Android: sieh deine Skigruppe live auf der Pistenkarte, chatte mit ihr und hol im Notfall Hilfe.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03344e">
+<meta property="og:title" content="SkiCrew App herunterladen"><meta property="og:description" content="Deine Skigruppe live auf der Karte. Für Android."><meta property="og:image" content="https://lolsloy.github.io/skicrew-app/icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Jost;font-weight:600;src:url(fonts/jost-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Open Sans";font-weight:400;src:url(fonts/open-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Open Sans";font-weight:600;src:url(fonts/open-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06202e);--ink:light-dark(#102433,#eef6f9);--mute:light-dark(#4d6271,#a9bdc9);--line:light-dark(#d5e3ea,#1d4a61);--snow:light-dark(#d9eff4,#0d2b3c);--link:light-dark(#04547c,#9ad4e1);--deep:#03344e;--peach:#ffd7b7}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Jost,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:23px}p{margin:0}a{color:var(--link)}img{max-width:100%;display:block}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:8px}.logo{display:flex;align-items:center;gap:10px;font-size:23px;margin-right:auto}.logo img{width:36px;border-radius:9px}
+header a{color:#fff;text-decoration:none;padding:10px 12px;font-weight:600;border-radius:10px}header a:hover{background:#ffffff1f}
+@media(max-width:620px){header a.w{display:none}}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:12px 28px;border-radius:16px;background:var(--peach);color:var(--deep);font:600 21px/1.2 Jost,sans-serif;text-decoration:none;box-shadow:0 5px 0 #d9a77f}
+.btn:hover{background:#ffe4cf}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a77f}.btn svg{width:26px;flex:none}
+:focus-visible{outline:3px solid #ff9d57;outline-offset:3px}
+.hero{position:relative;background:linear-gradient(#04547c,#1b77a1 78%);color:#fff;overflow:hidden;padding-bottom:0}
+.hero .hill{position:absolute;inset:auto 0 0;width:100%;height:62%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero .tx{padding-bottom:clamp(48px,7vw,96px);display:grid;gap:22px;justify-items:start}.hero .tx p{font-size:19px;max-width:32em}.hero small{font-size:15px;color:#fff}
+.phone{width:min(300px,78vw);margin:0 auto;border:10px solid #0a1b26;border-radius:42px;overflow:hidden;background:#06202e;box-shadow:0 0 0 2px #3b5668}
+.hero .phone{border-bottom:0;border-radius:42px 42px 0 0}
+.hero .phone img{height:min(560px,72vh);width:100%;object-fit:cover;object-position:top}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
+.row figure{margin:0;display:grid;gap:20px;align-content:start}.row .phone img{height:430px;width:100%;object-fit:cover;object-position:top}.row p{color:var(--mute);margin-top:8px}
+.snow{background:var(--snow)}
+ul.more{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}ul.more li{border-top:1px solid var(--line);padding:18px 0}ul.more b{display:block;font:600 20px Jost,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+ol{padding:0;margin:28px 0 0;list-style:none;counter-reset:s}ol li{counter-increment:s;position:relative;padding:0 0 26px 62px}ol li:before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font:600 20px Jost,sans-serif}ol b{display:block;font:600 20px/1.3 Jost,sans-serif}
+.side{display:grid;gap:28px;align-content:start}.side div{border-top:3px solid #2a92c2;padding-top:16px}.side p{margin-top:8px;color:var(--mute)}
+.end{background:var(--deep);color:#fff;text-align:center}.end .in{display:grid;gap:24px;justify-items:center}
+footer{background:#022638;color:#c9dbe4;padding:26px max(5vw,16px) calc(26px + env(safe-area-inset-bottom,0px));font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}footer a{color:#fff}
+#ios{display:none;background:#fff;color:#102433;border-radius:14px;padding:14px 18px;max-width:32em}#ios a{color:#04547c}.is-ios #ios{display:block}
+@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .tx{padding-bottom:0}.hero .phone img{height:380px}.row{grid-template-columns:minmax(0,1fr);gap:52px}.row .phone img{height:400px}}
+@media(max-width:560px){ul.more{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in"><span class="logo"><img src="icon.svg" alt="">SkiCrew</span><a class="w" href="#kann">Was sie kann</a><a class="w" href="#so">Installieren</a><a href="SkiCrew.apk" download="SkiCrew.apk">Download</a></div></header>
+<main>
+<section class="band hero">
+<svg class="hill" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 190 130 330 220 520 60 700 230 860 120 1060 260 1230 90 1440 230V460H0Z" fill="#3a8db3"/><path d="M520 60 700 230 640 460H470Z M1230 90 1440 230V460H1190Z M190 130 330 220 300 460H170Z" fill="#2b7ba1"/><path d="M0 390C240 270 420 330 640 370S1120 280 1440 350V460H0Z" fill="#04547c"/><path d="M0 430C300 360 520 400 760 420S1200 370 1440 410V460H0Z" fill="#03344e"/></svg>
+<div class="in"><div class="tx">
+<h1>Deine Skigruppe, live auf der Karte</h1>
+<p>Mit SkiCrew seht ihr, wo alle gerade fahren, schreibt miteinander und holt im Notfall schnell Hilfe.</p>
+<div id="ios"><b>Du hast ein iPhone?</b> Die Datei hier ist nur für Android. Bis die iPhone-App da ist, nimm <a href="https://lolsloy.github.io/skicrew/">SkiCrew im Browser</a>.</div>
+<a class="btn" id="dl" href="SkiCrew.apk" download="SkiCrew.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>App herunterladen</a>
+<small>Kostenlos für Android ab Version 6. Version 1.1.0, 6 MB.</small>
+</div><div class="phone"><img src="img/karte.jpg" alt="Pistenkarte in der App mit den Leuten der Gruppe" width="540" height="1069"></div></div>
+</section>
+<section class="band" id="kann"><div class="in">
+<h2>Das kann die App</h2>
+<div class="row" id="shots">
+<figure><div class="phone"><img loading="lazy" src="img/rangliste.jpg" alt="Rangliste der Gruppe" width="540" height="1069"></div><figcaption><h3>Punkte und Rangliste</h3><p>Jede Abfahrt zählt automatisch. Du siehst den Stand von heute, gestern und den Tagen davor.</p></figcaption></figure>
+<figure><div class="phone"><img loading="lazy" src="img/film.jpg" alt="Eine Abfahrt als 3D-Film" width="540" height="1069"></div><figcaption><h3>Deine Abfahrt als 3D-Film</h3><p>Flieg deine Strecke nach, mit Tempo und Höhenmetern. Fehler und Stürze sind markiert.</p></figcaption></figure>
+<figure><div class="phone"><img loading="lazy" src="img/lernen.jpg" alt="3D-Animation für die richtige Technik" width="540" height="1069"></div><figcaption><h3>Besser fahren lernen</h3><p>3D-Figuren zeigen dir für Ski und Snowboard, wie es richtig geht und was falsch ist.</p></figcaption></figure>
+</div>
+<ul class="more">
+<li><b>SOS</b>Ein Knopf, und deine Gruppe und die Admins sehen, wo du bist.</li>
+<li><b>Läuft auch gesperrt</b>Dein Standort wird weiter gesendet, wenn das Handy in der Tasche steckt.</li>
+<li><b>Chat und Treffpunkt</b>Schreibt euch, schickt Routen und macht einen Treffpunkt aus.</li>
+<li><b>Drei Skigebiete</b>Rittisberg, Karkogel und Dachstein West mit Pisten und Liften.</li>
+</ul></div></section>
+<section class="band snow" id="so"><div class="in two">
+<div><h2>So installierst du sie</h2><ol>
+<li><b>Herunterladen</b>Tipp am Android-Handy auf „App herunterladen“ und öffne danach die Datei SkiCrew.apk.</li>
+<li><b>Installieren erlauben</b>Die App kommt nicht aus dem Play Store. Darum fragt dein Handy einmal, ob dein Browser Apps installieren darf. Erlaub es und geh zurück.</li>
+<li><b>Öffnen und anmelden</b>Mit Vorname und Nachname. Hast du einen Einladungslink für deine Gruppe, füg ihn dort ein.</li>
+<li><b>Standort erlauben</b>Die App fragt danach. Nur so sieht dich deine Gruppe auf der Karte.</li>
+</ol></div>
+<div class="side">
+<div><h3>Hast du SkiCrew schon?</h3><p>Lad die neue Version einfach darüber. Du bleibst angemeldet, und nichts geht verloren.</p></div>
+<div><h3>iPhone</h3><p>Die iPhone-App kommt noch. Bis dahin geht <a href="https://lolsloy.github.io/skicrew/">SkiCrew im Browser</a>. Dort muss die Seite beim Fahren offen bleiben.</p></div>
+<div><h3>Was andere sehen</h3><p>Deine Gruppe und die Admins sehen deinen Standort, auch am Abend und außerhalb vom Skigebiet. Admins sehen auch deine Strecken und Fahrfehler. Den Standort kannst du jederzeit in der App ausschalten.</p></div>
+</div></div></section>
+<section class="band end"><div class="in"><h2>Hol dir die App vor der ersten Abfahrt</h2><a class="btn" href="SkiCrew.apk" download="SkiCrew.apk">App herunterladen</a></div></section>
+</main>
+<footer><div class="in"><span>SkiCrew</span><a href="https://lolsloy.github.io/skicrew/">Zur Web-Version</a><span>Alle Namen in den Bildern sind erfunden.</span></div></footer>
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('is-ios')</script>
+</body>
+</html>
